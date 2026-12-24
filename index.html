@@ -1,35 +1,38 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>印相 · Windows 本地照片水印工作台</title><meta name="description" content="自定义水印、手写落款、批量识别与本地 AI 修补。查看实拍效果，下载印相 Windows 试用版。"><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"><script defer src="config.js?v=174b"></script><script defer src="app.js?v=174b"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>印相 · Windows 本地照片水印工作台</title><meta name="description" content="自定义水印、手写落款、批量识别与本地 AI 修补。查看实拍效果，下载印相 Windows 试用版。"><link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="style.css"><script defer src="config.js?v=175"></script><script defer src="app.js?v=175"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="assets/logo.svg" alt="">印相</a><nav id="links"><a href="#styles">水印创作</a><a href="#repair">去印效果</a><a href="#guide">使用教程</a><a href="#faq">常见问题</a></nav><a class="topget" href="#download">下载印相 <svg><use href="#down"/></svg></a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="导航菜单">☰</button></div></header>
 <main id="top">
 <section class="hero"><div class="scene"></div><div class="wrap intro">
 <div class="eyebrow"><i></i> 印相 &nbsp; / &nbsp; WINDOWS 版</div>
-<h1>留下画面，<br>也留下<span>你的印记。</span></h1>
-<p>给整组照片加上自己的落款，或修补画面中多余的水印。<br class="wide">从预览到导出，照片始终在你的电脑上处理。</p>
-<div class="actions"><a id="heroCloud" class="cta" href="https://pan.baidu.com/s/1zDqmqoaS9y0KyqrUJqA1tw?pwd=zs6t" target="_blank" rel="noopener noreferrer"><svg><use href="#down"/></svg>百度网盘下载</a><a class="quiet" href="#download">GitHub 直链 <span>↓</span></a></div>
-<div class="fine"><span id="heroCode">提取码 zs6t</span>　·　v1.7.4 试用版　·　免费导出 20 张</div>
+<h1>一批照片，<br>留下<span>同一种印记。</span></h1>
+<p>批量整理多余水印，用本地 AI 精修复杂背景；<br class="wide">也能为静态照片和动态画面加上真正属于你的水印。</p>
+<div class="actions"><a id="heroCloud" class="cta setup" href="#"><svg><use href="#down"/></svg>下载一键安装版</a><a class="quiet" href="#download">其他下载方式 <span>↓</span></a></div>
+<div class="fine"><span id="heroCode">一个 EXE，安装程序自动补齐运行环境</span>　·　v1.7.5 试用版　·　免费导出 20 张</div>
 </div><div class="wrap caption"><div class="frame"></div><div><strong>蓝调暮城</strong><small>63 mm　 f/1.8　 1/50 s　 ISO 160</small></div></div></section>
-<section class="wrap block" id="styles"><div class="heading"><div><div class="eyebrow">01　/　水印创作</div><h2>同一张照片，六种落款。</h2></div><p>点击样式，查看印相实际渲染的效果。<br>换上自己的文字、手写签名或透明 PNG 标志。</p></div>
+<section class="wrap block" id="styles"><div class="heading"><div><div class="eyebrow">01　/　原创水印</div><h2>不止加角标，<br>水印也可以成为作品的一部分。</h2></div><p>六款原创样式，可读取每张照片的机型与拍摄参数。<br>支持文字、手写签名、透明 PNG 标志与逐张细调。</p></div>
 <div class="gallery"><div class="stage"><img id="shot" src="assets/glint.webp" alt="紫花向光 · 浮光水印"></div><div class="choices"><div id="tabs"></div><p id="desc" aria-live="polite"></p><button class="outline" aria-pressed="false" id="raw">查看无水印原图</button></div></div></section>
-<section class="tint" id="repair"><div class="wrap block pair"><div><div class="eyebrow">02　/　批量去印</div><h2>先看细节，<br>再批量导出。</h2><p>导入文件夹，自动识别水印。遇到没有识别的照片，可以单独框选，或查找同款水印一起处理。</p><p>可选本机 AI 精修，无需独立显卡。修补内容是根据周围画面估算的，请保留原片。</p></div>
+<div class="cards feature-cards"><article><small>原创，不套厂商模板</small><h3>六款自有水印</h3><p>浮光、光屿、焦点、城迹、帧语与落款，从照片参数到手写签名都能自己调整。</p></article><article><small>让动态照片真正动起来</small><h3>固定或动画水印</h3><p>支持的 LIVP 动态照片可选择固定水印或逐帧动画效果，并在导出前播放预览。</p></article><article><small>整批统一，也保留差异</small><h3>逐张读取与微调</h3><p>机型、时间和摄影参数逐张读取；标题、地点和位置既能统一，也能单张修改。</p></article></div></section>
+<section class="tint" id="repair"><div class="wrap block pair"><div><div class="eyebrow">02　/　批量去印 + 本地 AI</div><h2>重复工作交给批处理，<br>复杂纹理交给 AI。</h2><p>导入整个文件夹后自动查找水印并集中复核，再一次性导出。遇到未识别的照片，可单独框选，或查找同款水印继续处理。</p><p>基础修补速度更快；复杂背景可切换本机 AI 精修。照片无需上传，也不要求独立显卡。</p><p>自动识别不是百分之百，印相会把预览和人工修正保留下来，让批处理既省事，也可控。</p></div>
 <div><div id="compare"><img src="assets/after.webp" alt="花苞修补后"><img id="before" src="assets/before.webp" alt="花苞原图带文字水印"><b>处理前</b><b>处理后</b><div id="line"><span>‹　›</span></div><input id="range" aria-label="拖动比较去印前后" type="range" min="0" max="100" value="46"></div><small>拖动查看底部文字变化 · 实拍局部使用预设选区修补，非自动识别示例。</small></div></div></section>
-<section class="wrap block" id="download"><div class="heading"><div><div class="eyebrow">03　/　下载印相</div><h2>用自己的照片试一试。</h2></div><p>Windows 10（2004 或更高版本）/ 11，64 位<br>v1.7.4 · 安装版与免安装版任选其一</p></div>
-<div class="cards"><article><small>国内推荐</small><h3>百度网盘</h3><p id="cloudnote">提取码 zs6t</p><a id="cloud" class="cta" href="https://pan.baidu.com/s/1zDqmqoaS9y0KyqrUJqA1tw?pwd=zs6t" target="_blank" rel="noopener noreferrer">百度网盘下载 ↗</a></article>
-<article><small>GitHub 直链</small><h3>Windows 安装版</h3><p>下载 EXE，按向导完成安装。</p><a class="cta setup pale" href="https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/YinXiang-1.7.4-Windows-x64-Setup.exe"><svg><use href="#down"/></svg>GitHub 下载 · 105 MB</a></article>
-<article><small>GitHub 直链</small><h3>Windows 免安装版</h3><p>将 ZIP 完整解压，运行「印相.exe」。</p><a class="cta pale" data-file="YinXiang-1.7.4-Windows-x64-Portable.zip"><svg><use href="#down"/></svg>下载 ZIP · 130 MB</a></article></div>
-<div class="refs"><a href="https://github.com/LayProgrammer/YinXiang-Downloads/releases/tag/v1.7.4">更新说明 ↗</a><a data-file="Guide.txt">使用说明</a><a data-file="SHA256SUMS.txt">SHA-256 校验值</a><a href="#licenses">许可与源码 ↓</a></div>
+<section class="wrap block" id="download"><div class="heading"><div><div class="eyebrow">03　/　下载印相</div><h2>用自己的照片试一试。</h2></div><p>Windows 10（2004 或更高版本）/ 11，64 位<br>v1.7.5 · 普通用户推荐一键安装版</p></div>
+<div class="cards"><article><small>国内下载</small><h3>百度网盘</h3><p id="cloudnote">1.7.5 正在替换网盘文件</p><a id="cloud" class="cta" href="#">更新中</a></article>
+<article><small>推荐下载</small><h3>Windows 一键安装版</h3><p>只需一个 EXE，运行环境由安装程序自动检查。</p><a class="cta setup pale" href="#"><svg><use href="#down"/></svg>GitHub 下载 · 118 MB</a></article>
+<article><small>高级备用</small><h3>Windows 免安装版</h3><p>需要自行保证运行环境，并将 ZIP 完整解压。</p><a class="cta pale" data-file="YinXiang-1.7.5-Windows-x64-Portable.zip"><svg><use href="#down"/></svg>下载 ZIP</a></article></div>
+<div class="refs"><a href="https://github.com/LayProgrammer/YinXiang-Downloads/releases/tag/v1.7.5">更新说明 ↗</a><a data-file="Guide.txt">使用说明</a><a data-file="SHA256SUMS.txt">SHA-256 校验值</a><a href="#licenses">许可与源码 ↓</a></div>
 <div class="notice"><strong>关于试用与买断</strong><p>本机累计免费导出 20 张，每批最多 5 张。不加试用水印，额度用完仍可编辑、预览和保存项目。<span id="price">本版本用于功能测试。测试期间暂不收款，请勿向他人付款。</span></p></div></section>
 <section class="tint" id="guide"><div class="wrap block"><div class="eyebrow">04　/　使用教程</div><h2>从安装到第一张成片。</h2><div class="steps">
-<article><em>01</em><h3>准备运行环境</h3><p>安装 <a href="https://aka.ms/vc14/vc_redist.x64.exe">微软 VC++ x64</a> 和 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2</a>。当前测试版未做商业代码签名，请核对下载来源及文件校验值。</p></article>
+<article><em>01</em><h3>运行一键安装程序</h3><p>双击下载的 EXE，按向导完成安装。程序会自动检查并补齐运行环境；首次安装可能需要联网，并出现一次 Windows 管理员确认。</p></article>
 <article><em>02</em><h3>导入照片并预览</h3><p>选择添加或去除水印，拖入照片或文件夹。先用少量副本试效果，调整文字、位置或修补区域。</p></article>
 <article><em>03</em><h3>导出到新文件夹</h3><p>勾选满意的照片，指定保存位置。只计算成功导出的副本，取消或失败的未保存照片不扣额度。</p></article></div></div></section>
 <section class="wrap block pair" id="faq"><div><div class="eyebrow">05　/　常见问题</div><h2>使用前，你可能想问。</h2></div><div id="questions">
 <details open><summary>只支持华为手机拍的照片吗？</summary><p>普通照片不限品牌。支持 JPG、PNG、静态 WebP 和部分华为 LIVP。请先将 HEIC 和 RAW 转成支持的格式。不同设备的水印识别效果会有差异。</p></details>
+<details><summary>动态动图水印适用于哪些照片？</summary><p>支持的 LIVP 动态照片可选择固定或动画水印，并预览实际播放效果。动画模式会重新编码为 H.264 SDR，可能改变色彩与画质；超出支持范围时可改用只处理封面的方式。</p></details>
+<details><summary>批量去水印是完全自动的吗？</summary><p>软件会先自动查找并生成预览，适合相同或相近位置的批量水印。识别不到或背景复杂时，可单张框选、查找同款区域，或启用本地 AI 精修后再确认导出。</p></details>
 <details><summary>照片会上传吗？</summary><p>加印、识别和 AI 修补在本机完成。项目库会保留照片副本，卸载不会自动删除。可撤销的水印可能包含原始底图和定位信息，分享前请检查。</p></details>
 <details><summary>可以保留 HDR 和动态照片吗？</summary><p>编辑后通常会转为 SDR，色彩、亮度和元数据可能变化。LIVP 去印只处理封面，视频中的原水印可能仍在。视频加印会重新编码。</p></details>
 <details><summary>如何激活？换电脑后怎么办？</summary><p>测试期间不开放购买。如果已有匹配本机的授权，点击左上角试用余量，粘贴激活码即可离线激活。换机或系统重装可能需要重新签发，请保留订单，勿在公开渠道提交本机码或激活码。</p></details>
-<details><summary>下载较慢或文件损坏怎么办？</summary><p>百度网盘若未自动填码，请输入 zs6t。打开「印相软件下载」中的版本文件夹，选择 Setup.exe 或 Portable.zip 即可。也可在 <a href="https://github.com/LayProgrammer/YinXiang-Downloads/releases/tag/v1.7.4">GitHub 发布页</a>重新选择安装包。使用 PowerShell 的 Get-FileHash 对照 <a data-file="SHA256SUMS.txt">SHA-256 清单</a>，不一致时请勿运行。</p></details></div></section>
+<details><summary>下载较慢或文件损坏怎么办？</summary><p>可在 <a href="https://github.com/LayProgrammer/YinXiang-Downloads/releases/tag/v1.7.5">GitHub 发布页</a>重新下载安装包。百度网盘 1.7.5 替换完成后将恢复国内下载入口。使用 PowerShell 的 Get-FileHash 对照 <a data-file="SHA256SUMS.txt">SHA-256 清单</a>，不一致时请勿运行。</p></details></div></section>
 </main><footer id="licenses"><div class="wrap"><a class="brand" href="#top"><img src="assets/logo.svg" alt="">印相</a><p>请仅处理你拥有或获准编辑的照片。软件通过可替换的视频插件使用 <a href="https://ffmpeg.org/">FFmpeg</a>，适用 <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU LGPL 2.1</a> 或后续版本。可依许可修改和替换该库，并为调试相关修改进行必要的逆向工程。</p>
-<div class="refs"><a data-file="YinXiang-1.7.4-FFmpeg-sources.zip">FFmpeg 对应源码与构建说明</a><a data-file="YinXiang-1.7.4-Notices.zip">第三方许可</a><a data-file="SBOM.cdx.json">组件清单</a><a href="#top">回到顶部 ↑</a></div></div></footer></body></html>
+<div class="refs"><a data-file="YinXiang-1.7.5-FFmpeg-sources.zip">FFmpeg 对应源码与构建说明</a><a data-file="YinXiang-1.7.5-Notices.zip">第三方许可</a><a data-file="SBOM.cdx.json">组件清单</a><a href="#top">回到顶部 ↑</a></div></div></footer></body></html>
