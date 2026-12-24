@@ -3,8 +3,7 @@ const base=cfg.releaseBase||'https://github.com/LayProgrammer/YinXiang-Downloads
 document.querySelectorAll('.setup,[data-file]').forEach(a=>a.href=base+(a.dataset.file||'YinXiang-'+cfg.version+'-Windows-x64-Setup.exe'));
 if(/^https:\/\/pan\.baidu\.com\//.test(cfg.baidu)){
  $('#cloud').href=cfg.baidu;
- $('#cloudnote').textContent='Windows '+cfg.version+(cfg.baiduReady?'':' 文件更新中')+(cfg.code?' · 提取码 '+cfg.code:'');
- $('#cloud').textContent=cfg.baiduReady?'百度网盘下载 ↗':'打开网盘（新版更新中）↗';
+ $('#cloudnote').textContent='提取码 '+cfg.code;
 }
 const styles=[['glint','浮光','用半透明玻璃底衬托文字，保留照片原有的色彩。'],['islet','光屿','用细线和虚化外框收住画面，将落款留在边缘。'],['focus','焦点','把焦距、光圈等参数排在白色底栏，方便分享拍摄设置。'],['trail','城迹','将标题放在画面一角，记录旅途中的一个瞬间。'],['cinema','帧语','用上下黑边和短句，给单张照片加上字幕。'],['sign','落款','手写签名、输入姓名，或导入自己的透明标志。']];
 let idx=0,raw=false;

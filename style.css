@@ -2,6 +2,12 @@
 @media(max-width:900px){nav{gap:16px}.cards,.steps{gap:12px}.cards article{padding:16px}.cards .cta{font-size:13px}.heading{display:block}.heading p{margin-top:14px}.gallery{grid-template-columns:1.5fr 1fr}.choices{padding:16px}.pair{gap:30px}.block{padding:65px 0}}
 @media(max-width:740px){.bar{height:62px}.brand{font-size:20px}.brand img{width:33px}#menu{display:block;margin-left:14px;font-size:23px}.topget{margin-left:auto}nav{display:none;position:absolute;inset:62px 0 auto;background:#17191c;padding:20px 6%}nav.open{display:grid}.hero{height:auto;min-height:680px;display:block}.scene{inset:0 0 auto;height:365px;background-position:center 48%}.hero:after{background:linear-gradient(0deg,#101113 0%,#101113 47%,#101113d9 57%,transparent 85%)}.caption{display:none}.intro{padding:252px 0 38px}h1{font-size:clamp(39px,9.5vw,54px);margin:14px 0}.intro p,p{font-size:15px}.wide{display:none}.actions{gap:17px;margin-top:24px;flex-wrap:wrap}.actions .cta{font-size:14px;padding:10px 14px;min-height:46px}.quiet{gap:4px;font-size:14px}.fine{font-size:11px;word-spacing:-2px}.gallery,.pair,.cards,.steps{grid-template-columns:1fr}.gallery{gap:4px}.choices{padding:18px}.choices p{min-height:0;margin:15px 0}.block{padding:48px 0}.heading{margin-bottom:24px}.heading p br{display:none}.steps{gap:25px;margin-top:26px}.cards article{padding:22px}.cards .cta{margin-top:17px;font-size:15px}.refs{gap:11px 19px}.pair{gap:25px}#repair h2 br{display:none}summary{font-size:16px}footer{padding:35px 0}}
 .feature-cards{margin-top:22px}.feature-cards article{background:linear-gradient(145deg,#1d1e22,#17181b)}
+.get-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px;border:1px solid #ffca8066;background:#1a1b1f;border-radius:16px}
+.get-panel>div:first-child small,#buy strong{color:var(--gold)}.get-panel h3{font-size:28px;margin:4px 0}
+.get-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;text-align:center}.get-buttons .cta{padding-inline:20px}#buy p{margin-top:10px}#buy .refs{margin-bottom:0}
+@media(max-width:980px){.get-panel{display:grid;grid-template-columns:100%;padding:22px}.get-buttons .cta{font-size:14px;padding:8px;gap:4px}.get-buttons{gap:8px}.get-panel h3{font-size:23px}}
+@media(max-width:365px){.get-buttons{grid-template-columns:1fr}.get-buttons #cloudnote{grid-row:2}}
+
 .stage{touch-action:pan-y pinch-zoom}.gallery>*{min-width:0}
 #range{z-index:2}#line{pointer-events:none}.cards article{display:flex;flex-direction:column}.cards p{flex:1}
 @media(prefers-reduced-motion:no-preference){
