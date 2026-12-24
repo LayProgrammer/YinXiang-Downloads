@@ -21,3 +21,5 @@
 @media(max-width:740px){h1{font-size:clamp(29px,8.8vw,49px)}.hero{min-height:0}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#repair .repair-note{font-size:14px;line-height:1.8;margin-top:18px;color:inherit;opacity:.82}
