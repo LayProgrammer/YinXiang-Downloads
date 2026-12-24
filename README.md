@@ -4,7 +4,7 @@
 
 ## 1.7.4 试用测试版
 
-[下载安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/YinXiang-1.7.4-Windows-x64-Setup.exe)　·　[下载免安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/YinXiang-1.7.4-Windows-x64-Portable.zip)　·　[校验值](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/SHA256SUMS.txt)
+[百度网盘下载（提取码 zs6t）](https://pan.baidu.com/s/1zDqmqoaS9y0KyqrUJqA1tw?pwd=zs6t)　·　[GitHub 安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/YinXiang-1.7.4-Windows-x64-Setup.exe)　·　[下载免安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/YinXiang-1.7.4-Windows-x64-Portable.zip)　·　[校验值](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.4/SHA256SUMS.txt)
 
 Windows 10 2004 或更高版本、Windows 11 x64。需要 [Visual C++ v14 x64](https://aka.ms/vc14/vc_redist.x64.exe) 和 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。免安装版请完整解压。未做商业代码签名，请核对来源和校验值。
 
