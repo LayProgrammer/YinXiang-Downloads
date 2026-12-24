@@ -4,7 +4,7 @@
 
 ## 1.7.5 试用测试版
 
-[GitHub 一键安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.5/YinXiang-1.7.5-Windows-x64-Setup.exe)　·　[下载免安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.5/YinXiang-1.7.5-Windows-x64-Portable.zip)　·　[校验值](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.5/SHA256SUMS.txt)
+[百度网盘（提取码 a19r）](https://pan.baidu.com/s/1RGaooUM5h4tVX7NmOALJ9w?pwd=a19r)　·　[GitHub 一键安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.5/YinXiang-1.7.5-Windows-x64-Setup.exe)　·　[下载免安装版](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.5/YinXiang-1.7.5-Windows-x64-Portable.zip)　·　[校验值](https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.5/SHA256SUMS.txt)
 
 Windows 10 2004 或更高版本、Windows 11 x64。普通用户只需下载安装 EXE；安装程序会自动检查并补齐 Visual C++ 与 WebView2，首次安装可能需要联网，并出现一次 Windows 管理员确认。免安装版仅作高级备用，请完整解压。未做商业代码签名，请核对来源和校验值。
 

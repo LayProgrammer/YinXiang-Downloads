@@ -2,4 +2,16 @@
 @media(max-width:900px){nav{gap:16px}.cards,.steps{gap:12px}.cards article{padding:16px}.cards .cta{font-size:13px}.heading{display:block}.heading p{margin-top:14px}.gallery{grid-template-columns:1.5fr 1fr}.choices{padding:16px}.pair{gap:30px}.block{padding:65px 0}}
 @media(max-width:740px){.bar{height:62px}.brand{font-size:20px}.brand img{width:33px}#menu{display:block;margin-left:14px;font-size:23px}.topget{margin-left:auto}nav{display:none;position:absolute;inset:62px 0 auto;background:#17191c;padding:20px 6%}nav.open{display:grid}.hero{height:auto;min-height:680px;display:block}.scene{inset:0 0 auto;height:365px;background-position:center 48%}.hero:after{background:linear-gradient(0deg,#101113 0%,#101113 47%,#101113d9 57%,transparent 85%)}.caption{display:none}.intro{padding:252px 0 38px}h1{font-size:clamp(39px,9.5vw,54px);margin:14px 0}.intro p,p{font-size:15px}.wide{display:none}.actions{gap:17px;margin-top:24px;flex-wrap:wrap}.actions .cta{font-size:14px;padding:10px 14px;min-height:46px}.quiet{gap:4px;font-size:14px}.fine{font-size:11px;word-spacing:-2px}.gallery,.pair,.cards,.steps{grid-template-columns:1fr}.gallery{gap:4px}.choices{padding:18px}.choices p{min-height:0;margin:15px 0}.block{padding:48px 0}.heading{margin-bottom:24px}.heading p br{display:none}.steps{gap:25px;margin-top:26px}.cards article{padding:22px}.cards .cta{margin-top:17px;font-size:15px}.refs{gap:11px 19px}.pair{gap:25px}#repair h2 br{display:none}summary{font-size:16px}footer{padding:35px 0}}
 .feature-cards{margin-top:22px}.feature-cards article{background:linear-gradient(145deg,#1d1e22,#17181b)}
+.stage{touch-action:pan-y pinch-zoom}.gallery>*{min-width:0}
+#range{z-index:2}#line{pointer-events:none}.cards article{display:flex;flex-direction:column}.cards p{flex:1}
+@media(prefers-reduced-motion:no-preference){
+ .cta,.topget,#tabs button,.outline,#line span{transition:background-color .2s,color .2s,transform .2s,border-color .2s}
+ .cta:hover,.topget:hover{transform:translateY(-2px)}.cta:active,#tabs button:active{transform:scale(.98)}
+ #compare:is(:hover,:focus-within) #line span{transform:translate(-50%,-50%) scale(1.12);background:var(--gold)}
+ details[open] p,nav.open,.intro{animation:enter .36s ease-out}
+ @keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:740px){h1{font-size:clamp(29px,8.8vw,49px)}.hero{min-height:0}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
