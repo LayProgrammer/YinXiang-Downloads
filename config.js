@@ -1,5 +1,5 @@
 window.siteConfig = {
-  version: "1.7.9",
+  version: "1.7.10",
   baidu: "https://pan.baidu.com/s/1RGaooUM5h4tVX7NmOALJ9w?pwd=a19r",
   code: "a19r",
   baiduReady: true,
