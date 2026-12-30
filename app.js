@@ -1,40 +1,119 @@
-const $=s=>document.querySelector(s),cfg=window.siteConfig;
-const base=cfg.releaseBase||'https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v'+cfg.version+'/';
-document.querySelectorAll('.setup,[data-file]').forEach(a=>a.href=base+(a.dataset.file||'YinXiang-'+cfg.version+'-Windows-x64-Setup.exe'));
-if(/^https:\/\/pan\.baidu\.com\//.test(cfg.baidu)){
- for(const link of [$('#heroCloud'),$('#cloud')])link.href=cfg.baidu;
- $('#heroCode').textContent='提取码 '+cfg.code;
- $('#cloudnote').textContent='提取码 '+cfg.code;
+'use strict';
+const $ = selector => document.querySelector(selector);
+const config = window.siteConfig || {};
+const base = config.releaseBase || 'https://github.com/LayProgrammer/YinXiang-Downloads/releases/download/v1.7.11-update/';
+document.querySelectorAll('.setup,[data-file]').forEach(link => {
+  link.href = base + (link.dataset.file || 'YinXiang-1.7.11-Windows-x64-Setup.exe');
+});
+if (/^https:\/\/pan\.baidu\.com\//.test(config.baidu)) {
+  $('#cloud').href = $('#heroCloud').href = config.baidu;
 }
-const styles=[['glint','浮光','用半透明玻璃底衬托文字，保留照片原有的色彩。'],['islet','光屿','用细线和虚化外框收住画面，将落款留在边缘。'],['focus','焦点','图中为经典底栏。升级版还可选拾色、胶卷、留白、光谱、邮迹和时标。'],['trail','城迹','将标题放在画面一角，记录旅途中的一个瞬间。'],['cinema','帧语','用上下黑边和短句，给单张照片加上字幕。'],['sign','落款','手写签名、输入姓名，或导入自己的透明标志。']];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function flash(el) {
+  if (!calm.matches && el.animate) el.animate([{opacity:.72},{opacity:1}], {duration:240,easing:'ease-out'});
+}
+function select(group, index) {
+  [...group.children].forEach((b,i) => b.setAttribute('aria-pressed',String(index===i)));
+}
+function bind(group, change) {
+  [...group.children].forEach((b,i) => b.onclick = () => change(i));
+  group.addEventListener('keydown',e => {
+    const n = [...group.children].indexOf(e.target), count=group.children.length;
+    const dest = {ArrowLeft:(n+count-1)%count,ArrowRight:(n+1)%count,Home:0,End:count-1}[e.key];
+    if (dest===undefined) return;
+    e.preventDefault();change(dest);group.children[dest].focus();
+  });
+}
+function swipe(el,step) {
+  let p;
+  el.addEventListener('touchstart',e => p=e.touches.length===1 ? e.touches[0] : null,{passive:true});
+  el.addEventListener('touchend',e => {
+    const t=e.changedTouches[0], start=p;p=null;
+    if (!start || e.touches.length) return;
+    const dx=t.clientX-start.clientX;
+    if (Math.abs(dx)>40 && Math.abs(dx)>1.4*Math.abs(t.clientY-start.clientY)) step(-Math.sign(dx));
+  },{passive:true});
+}
+const looks=['palette','film','museum','spectrum','post','clock'];
+let look=0;
+function changeLook(i) {
+  look=(i+looks.length)%looks.length;
+  select($('#editions'),look);
+  const title=$('#editions').children[look].textContent;
+  $('#current').textContent=title+'  ·  0'+(look+1)+' / 06';
+  for (const img of [$('#strip'),$('#bigStrip')]) {
+    img.alt=title+'底栏';
+    img.onload=()=>flash(img);
+    img.src='assets/focus-'+looks[look]+'.webp';
+  }
+}
+bind($('#editions'),changeLook);
+const dialog=$('#lightbox');
+$('#zoom').onclick=()=>{changeLook(look);dialog.showModal()};
+$('#previous').onclick=()=>changeLook(look-1);
+$('#next').onclick=()=>changeLook(look+1);
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')changeLook(look-1);if(e.key==='ArrowRight')changeLook(look+1)};
+for (const element of [$('#zoom'),$('.fullPhoto')]) swipe(element, n=>changeLook(look+n));
+const styles=[
+  ['glint','半透明玻璃衬底让文字更清楚。浮光提供四种玻璃效果。'],
+  ['islet','虚化外框沿用照片本身的色彩，细线与落款留在边缘。'],
+  ['focus','经典底栏突出镜头参数。回到页首，还能试用拾色、胶卷等六种新底栏。'],
+  ['trail','把地点和标题放在画面一角，记录旅途中的一站。'],
+  ['cinema','用上下黑边和一行字幕，给照片加上电影画幅的感觉。'],
+  ['sign','手写签名、输入姓名或导入透明 PNG 标志，在预览上拖到合适的位置。']
+];
 let idx=0,raw=false;
-function render(){
- const [id,title,desc]=styles[idx];
- $('#shot').onload=()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#shot').animate([{opacity:.65,transform:'scale(1.012)'},{opacity:1,transform:'scale(1)'}],{duration:250,easing:'ease-out'})};
- $('#shot').src='assets/'+(raw?'raw':id)+'.webp';$('#shot').alt='紫花向光 · '+(raw?'原图':title);$('#desc').textContent=desc;
- $('#raw').textContent=raw?'返回水印效果':'查看无水印原图';$('#raw').setAttribute('aria-pressed',raw);
- [...$('#tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===idx&&!raw))
+function render(i,original=false) {
+  idx=(i+styles.length)%styles.length;raw=original;
+  const [id,desc]=styles[idx];
+  const title=raw?'原图':$('#tabs').children[idx].textContent;
+  $('#shot').onload=()=>flash($('#shot'));
+  $('#shot').src='assets/'+(raw?'raw':id)+'.webp';
+  $('#shot').alt='紫花向光 · '+title;
+  $('#desc').textContent=raw?'当前显示原图。可返回水印效果，或选择其他样式。':desc;
+  $('#raw').textContent=raw?'返回水印效果':'查看无水印原图';
+  $('#raw').setAttribute('aria-pressed',String(raw));
+  select($('#tabs'),raw?-1:idx);
 }
-styles.forEach((item,i)=>{const b=document.createElement('button');b.textContent=item[1];b.onclick=()=>{idx=i;raw=false;render()};$('#tabs').append(b)});$('#raw').onclick=()=>{raw=!raw;render()};render();
+bind($('#tabs'),render);
+$('#raw').onclick=()=>render(idx,!raw);
+swipe($('.stage'),n=>render(idx+n));
 const range=$('#range');
-function compare(){
- $('#compare').style.setProperty('--pos',range.value+'%');
- range.setAttribute('aria-valuetext','处理前占 '+range.value+'%');
+function compare() {
+  $('#compare').style.setProperty('--pos',range.value+'%');
+  range.setAttribute('aria-valuetext','处理前占 '+range.value+'%');
 }
 range.oninput=compare;compare();
-$('.stage').addEventListener('touchstart',e=>{window.startShot=e.touches.length===1?e.touches[0]:null},{passive:true});
-$('.stage').addEventListener('touchend',e=>{
- const start=window.startShot,end=e.changedTouches[0];window.startShot=null;
- if(!start||e.touches.length)return;
- const dx=end.clientX-start.clientX;
- if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(end.clientY-start.clientY)){
- idx=(idx+styles.length-Math.sign(dx))%styles.length;raw=false;render();
- }
+let frame;
+function play(i) {
+  select($('#rhythm'),i);
+  cancelAnimationFrame(frame);
+  const start=performance.now(), title=$('#motionTitle'), track=$('#track i');
+  function tick(now) {
+    const t=Math.min(1,Math.max(0,(now-start)/2100));
+    const x=i===0?t*t*t*(10+t*(6*t-15)):1-(1-t)**3;
+    title.style.opacity=.12+.88*x;
+    title.style.transform='translateX('+(calm.matches?0:55*(1-x))+'px)';
+    track.style.transform='scaleX('+x+')';
+    if(t<1) frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+}
+bind($('#rhythm'),play);
+let notice;
+document.querySelectorAll('[data-copy]').forEach(button => button.onclick=async()=>{
+  const value=button.dataset.copy;
+  try {await navigator.clipboard.writeText(value);$('#toast').textContent='已复制 '+value;}
+  catch {$('#toast').textContent='请手动复制 '+value;}
+  clearTimeout(notice);
+  notice=setTimeout(()=>$('#toast').textContent='',2300);
 });
-$('#tabs').onkeydown=e=>{
- if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
- e.preventDefault();idx=(idx+styles.length+(e.key==='ArrowLeft'?-1:1))%styles.length;
- raw=false;render();$('#tabs').children[idx].focus();
-};
-function menu(open){$('#links').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);$('#menu').textContent=open?'×':'☰'}
-$('#menu').onclick=()=>menu(!$('#links').classList.contains('open'));$('header').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function menu(open) {
+  $('#links').classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+  $('#menu').textContent=open?'×':'☰';
+}
+$('#menu').onclick=()=>menu(!$('#links').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
